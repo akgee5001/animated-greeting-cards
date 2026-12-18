@@ -1,198 +1,607 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>My Animated Greeting Cards</title>
-
-<style>
-* {
-    box-sizing: border-box;
-}
-
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: linear-gradient(135deg, #fce4ec, #e1f5fe);
-    color: #333;
-}
-
-header {
-    text-align: center;
-    padding: 30px 15px;
-    background: #ffffff;
-}
-
-header h1 {
-    color: #e91e63;
-    margin-bottom: 8px;
-}
-
-.container {
-    max-width: 900px;
-    margin: auto;
-    padding: 20px;
-}
-
-.controls {
-    background: white;
-    padding: 20px;
-    border-radius: 15px;
-    margin-bottom: 25px;
-}
-
-input, textarea, select, button {
-    width: 100%;
-    padding: 12px;
-    margin: 8px 0;
-    border: 1px solid #ddd;
-    border-radius: 8px;
-    font-size: 16px;
-}
-
-button {
-    background: #e91e63;
-    color: white;
-    border: none;
-    cursor: pointer;
-    font-weight: bold;
-}
-
-button:hover {
-    opacity: 0.85;
-}
-
-.card {
-    min-height: 330px;
-    border-radius: 20px;
-    padding: 35px 20px;
-    text-align: center;
-    display: flex;
-    flex-direction: column;
-    justify-content: center;
-    color: white;
-    background: linear-gradient(135deg, #ff4081, #7c4dff);
-    box-shadow: 0 10px 30px #0002;
-    animation: appear 1s ease;
-}
-
-.card h2 {
-    font-size: 35px;
-}
-
-.card p {
-    font-size: 21px;
-    line-height: 1.5;
-}
-
-.emoji {
-    font-size: 55px;
-    animation: float 2s infinite alternate;
-}
-
-@keyframes float {
-    from { transform: translateY(0); }
-    to { transform: translateY(-12px); }
-}
-
-@keyframes appear {
-    from { opacity: 0; transform: scale(.9); }
-    to { opacity: 1; transform: scale(1); }
-}
-
-footer {
-    text-align: center;
-    padding: 25px;
-    color: #555;
-}
-</style>
-</head>
-
-<body>
-
-<header>
-    <h1>🎉 My Greeting Cards 🎉</h1>
-    <p>Create beautiful cards for your loved ones</p>
-</header>
-
-<div class="container">
-
-    <div class="controls">
-        <h2>Create Your Card</h2>
-
-        <label>Your Name</label>
-        <input id="name" placeholder="Enter your name">
-
-        <label>Choose Card</label>
-        <select id="type">
-            <option value="🎂 Happy Birthday!">Birthday</option>
-            <option value="❤️ Love You!">Love</option>
-            <option value="💍 Happy Anniversary!">Anniversary</option>
-            <option value="🎊 Best Wishes!">Best Wishes</option>
-        </select>
-
-        <label>Your Message</label>
-        <textarea id="message" rows="3"
-        placeholder="Write your message"></textarea>
-
-        <button onclick="createCard()">Create Card</button>
-    </div>
-
-    <div class="card" id="card">
-        <div class="emoji">🎁✨🎈</div>
-        <h2 id="heading">Your Greeting Card</h2>
-        <p id="cardMessage">
-            Write your name and message to create your card.
-        </p>
-        <h3 id="sender">With Love ❤️</h3>
-    </div>
-
-    <button onclick="downloadCard()">Download Card</button>
-    <button onclick="shareCard()">Share Card</button>
-
-</div>
-
-<footer>
-    © 2026 My Greeting Cards
-</footer>
-
-<script>
-function createCard() {
-    const name = document.getElementById("name").value.trim();
-    const type = document.getElementById("type").value;
-    const message = document.getElementById("message").value.trim();
-
-    document.getElementById("heading").textContent =
-        type + (name ? " " + name : "");
-
-    document.getElementById("cardMessage").textContent =
-        message || "Wishing you lots of happiness!";
-
-    document.getElementById("sender").textContent =
-        name ? "With Love, " + name + " ❤️" : "With Love ❤️";
-}
-
-function shareCard() {
-    const text =
-        document.getElementById("heading").textContent + "\n" +
-        document.getElementById("cardMessage").textContent + "\n" +
-        document.getElementById("sender").textContent;
-
-    if (navigator.share) {
-        navigator.share({
-            title: "My Greeting Card",
-            text: text
-        });
-    } else {
-        navigator.clipboard.writeText(text)
-            .then(() => alert("Card message copied!"));
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>3D Animated Greeting Cards</title>
+  <style>
+    :root {
+      --bg-1: #2a040c;
+      --bg-2: #0a1f1b;
+      --gold: #f5d061;
+      --gold-dark: #c59b27;
+      --card-bg: linear-gradient(145deg, #4b0816 0%, #24040a 100%);
+      --text-light: #fff8e7;
     }
-}
 
-function downloadCard() {
-    alert("Image download feature will be added in the next version.");
-}
-</script>
+    * { box-sizing: border-box; margin: 0; padding: 0; font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; }
 
-</body>
-</html>
+    body {
+      min-height: 100vh;
+      background: radial-gradient(circle at top, var(--bg-1), #050a0c 70%, var(--bg-2));
+      color: var(--text-light);
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 16px;
+      position: relative;
+    }
+
+    /* Snowfall Canvas */
+    #snow {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 1;
+    }
+
+    /* Top Bar */
+    .topbar {
+      width: 100%;
+      max-width: 980px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      z-index: 10;
+      margin-bottom: 14px;
+    }
+    .brand {
+      font-size: 1.15rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.5px;
+      text-shadow: 0 2px 10px rgba(245, 208, 97, 0.35);
+    }
+
+    .settings-wrap { position: relative; }
+    .settings-btn {
+      background: rgba(255, 255, 255, 0.1);
+      border: 1px solid rgba(245, 208, 97, 0.45);
+      color: var(--gold);
+      padding: 8px 14px;
+      border-radius: 999px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      font-weight: 600;
+      backdrop-filter: blur(8px);
+      transition: 0.2s;
+    }
+    .settings-btn:hover { background: rgba(245, 208, 97, 0.2); }
+
+    .settings-menu {
+      position: absolute;
+      right: 0;
+      top: 44px;
+      background: rgba(18, 12, 16, 0.96);
+      border: 1px solid rgba(245, 208, 97, 0.45);
+      border-radius: 12px;
+      padding: 8px;
+      min-width: 150px;
+      display: none;
+      box-shadow: 0 12px 30px rgba(0, 0, 0, 0.6);
+      z-index: 50;
+    }
+    .settings-menu.open { display: block; }
+    .settings-menu button {
+      width: 100%;
+      background: transparent;
+      border: none;
+      color: var(--text-light);
+      padding: 9px 12px;
+      border-radius: 8px;
+      text-align: left;
+      cursor: pointer;
+      font-size: 0.9rem;
+    }
+    .settings-menu button:hover, .settings-menu button.active {
+      background: rgba(245, 208, 97, 0.22);
+      color: var(--gold);
+      font-weight: 600;
+    }
+
+    /* Main Layout */
+    .layout {
+      width: 100%;
+      max-width: 980px;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      align-items: start;
+      z-index: 5;
+    }
+    @media (max-width: 820px) {
+      .layout { grid-template-columns: 1fr; }
+    }
+
+    /* 3D Card Stage */
+    .stage {
+      perspective: 1100px;
+      display: flex;
+      justify-content: center;
+      padding: 10px 0;
+    }
+    .card-3d {
+      width: 100%;
+      max-width: 390px;
+      min-height: 520px;
+      background: var(--card-bg);
+      border: 2.5px solid var(--gold);
+      border-radius: 26px;
+      padding: 26px 20px 24px;
+      position: relative;
+      text-align: center;
+      box-shadow:
+        0 25px 55px rgba(0, 0, 0, 0.65),
+        0 0 28px rgba(245, 208, 97, 0.25),
+        inset 0 0 22px rgba(245, 208, 97, 0.12);
+      transform-style: preserve-3d;
+      transition: transform 0.18s ease-out;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    /* Blinking Fairy Lights */
+    .lights {
+      display: flex;
+      justify-content: space-around;
+      position: relative;
+      padding: 4px 8px 10px;
+      border-top: 2px dashed rgba(255,255,255,0.25);
+      transform: translateZ(20px);
+    }
+    .bulb {
+      width: 11px;
+      height: 11px;
+      border-radius: 50%;
+      animation: blink 1.4s infinite alternate ease-in-out;
+    }
+    .bulb:nth-child(4n+1) { background: #ff4d6d; box-shadow: 0 0 12px #ff4d6d; animation-delay: 0s; }
+    .bulb:nth-child(4n+2) { background: #ffd166; box-shadow: 0 0 12px #ffd166; animation-delay: 0.35s; }
+    .bulb:nth-child(4n+3) { background: #06d6a0; box-shadow: 0 0 12px #06d6a0; animation-delay: 0.7s; }
+    .bulb:nth-child(4n+4) { background: #4cc9f0; box-shadow: 0 0 12px #4cc9f0; animation-delay: 1.05s; }
+    @keyframes blink {
+      0% { opacity: 0.35; transform: scale(0.85); }
+      100% { opacity: 1; transform: scale(1.2); }
+    }
+
+    .top-icons {
+      font-size: 2rem;
+      letter-spacing: 8px;
+      margin: 4px 0 8px;
+      transform: translateZ(28px);
+      text-shadow: 0 6px 14px rgba(0,0,0,0.45);
+    }
+
+    .greeting-title {
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: #fff3d1;
+      transform: translateZ(26px);
+    }
+    .receiver-name {
+      font-size: 2.3rem;
+      font-weight: 800;
+      background: linear-gradient(180deg, #fff1a8 0%, #f5d061 55%, #b88a1e 100%);
+      -webkit-background-clip: text;
+      background-clip: text;
+      color: transparent;
+      margin: 4px 0 10px;
+      transform: translateZ(38px);
+      word-break: break-word;
+      filter: drop-shadow(0 4px 10px rgba(0,0,0,0.5));
+    }
+
+    /* 3D Photos Row */
+    .photos-row {
+      display: flex;
+      justify-content: center;
+      gap: 18px;
+      margin: 10px 0 12px;
+      transform: translateZ(42px);
+    }
+    .photo-slot {
+      width: 92px;
+      height: 92px;
+      border-radius: 50%;
+      border: 3px solid var(--gold);
+      background: rgba(255,255,255,0.08);
+      box-shadow: 0 10px 22px rgba(0,0,0,0.55), 0 0 14px rgba(245,208,97,0.35);
+      overflow: hidden;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 2.4rem;
+      position: relative;
+    }
+    .photo-slot img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+    .photo-label {
+      font-size: 0.7rem;
+      color: #ffe8a3;
+      margin-top: 4px;
+      opacity: 0.9;
+    }
+
+    .card-msg {
+      font-size: 1rem;
+      line-height: 1.5;
+      color: #fff6e0;
+      padding: 0 8px;
+      margin: 8px 0 12px;
+      transform: translateZ(24px);
+    }
+
+    .card-footer {
+      font-size: 0.85rem;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 700;
+      border-top: 1px solid rgba(245,208,97,0.28);
+      padding-top: 12px;
+      transform: translateZ(22px);
+    }
+
+    /* Controls Panel */
+    .panel {
+      background: rgba(12, 16, 20, 0.78);
+      border: 1px solid rgba(245, 208, 97, 0.35);
+      border-radius: 22px;
+      padding: 20px;
+      backdrop-filter: blur(12px);
+      box-shadow: 0 16px 40px rgba(0,0,0,0.5);
+    }
+    .panel h2 {
+      font-size: 1.2rem;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+    .field { margin-bottom: 12px; }
+    .field label {
+      display: block;
+      font-size: 0.85rem;
+      color: #f4e6c1;
+      margin-bottom: 5px;
+      font-weight: 600;
+    }
+    .field input[type="text"],
+    .field textarea,
+    .field select {
+      width: 100%;
+      background: rgba(255,255,255,0.08);
+      border: 1px solid rgba(245,208,97,0.3);
+      border-radius: 12px;
+      color: #fff;
+      padding: 10px 12px;
+      font-size: 0.95rem;
+      outline: none;
+    }
+    .field select option { background: #14181c; color: #fff; }
+    .field input:focus, .field textarea:focus, .field select:focus {
+      border-color: var(--gold);
+      box-shadow: 0 0 0 2px rgba(245,208,97,0.2);
+    }
+    .file-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+    .upload-btn {
+      display: block;
+      text-align: center;
+      background: rgba(245,208,97,0.14);
+      border: 1px dashed rgba(245,208,97,0.6);
+      color: var(--gold);
+      padding: 10px 8px;
+      border-radius: 12px;
+      font-size: 0.82rem;
+      font-weight: 600;
+      cursor: pointer;
+    }
+    .upload-btn input { display: none; }
+
+    .actions {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+      margin-top: 14px;
+    }
+    .btn {
+      border: none;
+      border-radius: 12px;
+      padding: 12px;
+      font-size: 0.95rem;
+      font-weight: 700;
+      cursor: pointer;
+      transition: transform 0.15s;
+    }
+    .btn:active { transform: scale(0.97); }
+    .btn-primary {
+      background: linear-gradient(135deg, #f5d061, #c59b27);
+      color: #1f0a0a;
+    }
+    .btn-secondary {
+      background: rgba(255,255,255,0.12);
+      color: #fff;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    @media print {
+      #snow, .topbar, .panel { display: none !important; }
+      body { background: #fff; padding: 0; }
+      .layout { display: block; }
+      .card-3d { margin: 20px auto; box-shadow: none; transform: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="snow"></canvas>
+
+  <header class="topbar">
+    <div class="brand" id="ui-brand">✨ 3D Animated Cards</div>
+    <div class="settings-wrap">
+      <button class="settings-btn" id="settingsBtn">⚙️ <span id="ui-settings">Settings</span></button>
+      <div class="settings-menu" id="settingsMenu">
+        <button data-lang="en" class="active">English</button>
+        <button data-lang="hi">हिन्दी (Hindi)</button>
+      </div>
+    </div>
+  </header>
+
+  <main class="layout">
+    <!-- 3D Card Preview -->
+    <section class="stage">
+      <div class="card-3d" id="card3d">
+        <div>
+          <div class="lights">
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span><span class="bulb"></span>
+            <span class="bulb"></span><span class="bulb"></span>
+          </div>
+          <div class="top-icons" id="cardIcons">🔔 🎄 🔔</div>
+          <div class="greeting-title" id="cardTitle">Merry Christmas,</div>
+          <div class="receiver-name" id="cardReceiver">Emma</div>
+        </div>
+
+        <div class="photos-row">
+          <div>
+            <div class="photo-slot" id="receiverSlot">🎅</div>
+            <div class="photo-label" id="lbl-to-tag">To</div>
+          </div>
+          <div>
+            <div class="photo-slot" id="senderSlot">❤️</div>
+            <div class="photo-label" id="lbl-from-tag">From</div>
+          </div>
+        </div>
+
+        <div>
+          <p class="card-msg" id="cardMessage">Wishing you peace, joy, and magical moments this festive season!</p>
+          <div class="card-footer" id="cardFooter">WITH LOVE • JAKE</div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Customize Controls -->
+    <section class="panel">
+      <h2 id="ui-customize">Customize Your Card</h2>
+
+      <div class="field">
+        <label for="occasion" id="lbl-occasion">Card Type</label>
+        <select id="occasion">
+          <option value="christmas">Christmas Card</option>
+          <option value="newyear">New Year Card</option>
+          <option value="birthday">Birthday Card</option>
+          <option value="love">Love Card</option>
+          <option value="anniversary">Anniversary Card</option>
+        </select>
+      </div>
+
+      <div class="field">
+        <label for="receiverInput" id="lbl-receiver">Receiver Name</label>
+        <input type="text" id="receiverInput" value="Emma" placeholder="Enter name" />
+      </div>
+
+      <div class="field">
+        <label for="senderInput" id="lbl-sender">Your Name (Sender)</label>
+        <input type="text" id="senderInput" value="Jake" placeholder="Enter your name" />
+      </div>
+
+      <div class="field">
+        <label for="msgInput" id="lbl-msg">Message</label>
+        <textarea id="msgInput" rows="3">Wishing you peace, joy, and magical moments this festive season!</textarea>
+      </div>
+
+      <div class="field">
+        <label id="lbl-photos">Add 3D Photos (Optional)</label>
+        <div class="file-row">
+          <label class="upload-btn">
+            <span id="ui-up-receiver">📷 Receiver Photo</span>
+            <input type="file" id="receiverPhoto" accept="image/*" />
+          </label>
+          <label class="upload-btn">
+            <span id="ui-up-sender">📷 Your Photo</span>
+            <input type="file" id="senderPhoto" accept="image/*" />
+          </label>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button class="btn btn-primary" id="shareBtn">🔗 <span id="ui-share">Share Link</span></button>
+        <button class="btn btn-secondary" id="printBtn">📥 <span id="ui-download">Save / Print</span></button>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    const i18n = {
+      en: {
+        brand: "✨ 3D Animated Cards",
+        settings: "Settings",
+        customize: "Customize Your Card",
+        occasion: "Card Type",
+        receiver: "Receiver Name",
+        sender: "Your Name (Sender)",
+        msg: "Message",
+        photos: "Add 3D Photos (Optional)",
+        upReceiver: "📷 Receiver Photo",
+        upSender: "📷 Your Photo",
+        share: "Share Link",
+        download: "Save / Print",
+        toTag: "To",
+        fromTag: "From",
+        withLove: "WITH LOVE",
+        copied: "Card link copied! Share it anywhere.",
+        themes: {
+          christmas: { title: "Merry Christmas,", icons: "🔔 🎄 🔔", defaultMsg: "Wishing you peace, joy, and magical moments this festive season!", bg1: "#4b0816", bg2: "#24040a" },
+          newyear: { title: "Happy New Year,", icons: "✨ 🎆 🥂", defaultMsg: "May the coming year bring happiness, success, and great health!", bg1: "#10233d", bg2: "#060e1a" },
+          birthday: { title: "Happy Birthday,", icons: "🎂 🎉 🎈", defaultMsg: "Wishing you a wonderful birthday filled with smiles and surprises!", bg1: "#3b1045", bg2: "#16051d" },
+          love: { title: "My Love,", icons: "💖 🌹 ✨", defaultMsg: "Every moment with you is special. You mean the world to me!", bg1: "#4d0b22", bg2: "#1e040d" },
+          anniversary: { title: "Happy Anniversary,", icons: "💍 💐 🥂", defaultMsg: "Cheers to our beautiful journey together and many more years ahead!", bg1: "#2d1f0a", bg2: "#120c03" }
+        }
+      },
+      hi: {
+        brand: "✨ 3D एनिमेटेड कार्ड्स",
+        settings: "सेटिंग्स",
+        customize: "अपना कार्ड सजाएँ",
+        occasion: "कार्ड का प्रकार",
+        receiver: "जिसको भेजना है उसका नाम",
+        sender: "आपका नाम (भेजने वाला)",
+        msg: "संदेश (Message)",
+        photos: "3D फोटो जोड़ें (वैकल्पिक)",
+        upReceiver: "📷 उनकी फोटो",
+        upSender: "📷 आपकी फोटो",
+        share: "लिंक शेयर करें",
+        download: "सेव / प्रिंट",
+        toTag: "के लिए",
+        fromTag: "की तरफ से",
+        withLove: "ढेर सारा प्यार",
+        copied: "कार्ड का लिंक कॉपी हो गया! अब इसे शेयर करें।",
+        themes: {
+          christmas: { title: "मैरी क्रिसमस,", icons: "🔔 🎄 🔔", defaultMsg: "आपको और आपके परिवार को क्रिसमस की हार्दिक शुभकामनाएँ!", bg1: "#4b0816", bg2: "#24040a" },
+          newyear: { title: "नया साल मुबारक,", icons: "✨ 🎆 🥂", defaultMsg: "आने वाला नया साल आपके जीवन में खुशियाँ और सफलता लेकर आए!", bg1: "#10233d", bg2: "#060e1a" },
+          birthday: { title: "जन्मदिन मुबारक,", icons: "🎂 🎉 🎈", defaultMsg: "आपको जन्मदिन की ढेर सारी शुभकामनाएँ! हमेशा खुश रहें।", bg1: "#3b1045", bg2: "#16051d" },
+          love: { title: "मेरे प्यारे,", icons: "💖 🌹 ✨", defaultMsg: "तुम्हारे साथ बिताया हर पल मेरे लिए बेहद खास है!", bg1: "#4d0b22", bg2: "#1e040d" },
+          anniversary: { title: "सालगिरह मुबारक,", icons: "💍 💐 🥂", defaultMsg: "आप दोनों को शादी की सालगिरह की ढेर सारी शुभकामनाएँ!", bg1: "#2d1f0a", bg2: "#120c03" }
+        }
+      }
+    };
+
+    let currentLang = "en";
+    const $ = id => document.getElementById(id);
+
+    function applyLanguage(lang) {
+      currentLang = lang;
+      const t = i18n[lang];
+      $("ui-brand").textContent = t.brand;
+      $("ui-settings").textContent = t.settings;
+      $("ui-customize").textContent = t.customize;
+      $("lbl-occasion").textContent = t.occasion;
+      $("lbl-receiver").textContent = t.receiver;
+      $("lbl-sender").textContent = t.sender;
+      $("lbl-msg").textContent = t.msg;
+      $("lbl-photos").textContent = t.photos;
+      $("ui-up-receiver").textContent = t.upReceiver;
+      $("ui-up-sender").textContent = t.upSender;
+      $("ui-share").textContent = t.share;
+      $("ui-download").textContent = t.download;
+      $("lbl-to-tag").textContent = t.toTag;
+      $("lbl-from-tag").textContent = t.fromTag;
+
+      document.querySelectorAll("#settingsMenu button").forEach(b => {
+        b.classList.toggle("active", b.dataset.lang === lang);
+      });
+      updateCard(true);
+    }
+
+    function updateCard(resetDefaultMsg = false) {
+      const occ = $("occasion").value;
+      const theme = i18n[currentLang].themes[occ];
+      $("cardIcons").textContent = theme.icons;
+      $("cardTitle").textContent = theme.title;
+      $("card3d").style.background = `linear-gradient(145deg, ${theme.bg1} 0%, ${theme.bg2} 100%)`;
+
+      if (resetDefaultMsg) {
+        $("msgInput").value = theme.defaultMsg;
+      }
+      $("cardReceiver").textContent = $("receiverInput").value.trim() || "Friend";
+      $("cardMessage").textContent = $("msgInput").value.trim() || theme.defaultMsg;
+      const sender = $("senderInput").value.trim() || "You";
+      $("cardFooter").textContent = `${i18n[currentLang].withLove} • ${sender}`;
+    }
+
+    // Settings menu toggle
+    $("settingsBtn").addEventListener("click", () => {
+      $("settingsMenu").classList.toggle("open");
+    });
+    document.querySelectorAll("#settingsMenu button").forEach(btn => {
+      btn.addEventListener("click", () => {
+        applyLanguage(btn.dataset.lang);
+        $("settingsMenu").classList.remove("open");
+      });
+    });
+
+    // Inputs
+    $("occasion").addEventListener("change", () => updateCard(true));
+    ["receiverInput", "senderInput", "msgInput"].forEach(id => {
+      $(id).addEventListener("input", () => updateCard(false));
+    });
+
+    // Image Uploads
+    function bindPhoto(inputId, slotId) {
+      $(inputId).addEventListener("change", e => {
+        const file = e.target.files[0];
+        if (!file) return;
+        const reader = new FileReader();
+        reader.onload = ev => {
+          $(slotId).innerHTML = `<img src="${ev.target.result}" alt="photo" />`;
+        };
+        reader.readAsDataURL(file);
+      });
+    }
+    bindPhoto("receiverPhoto", "receiverSlot");
+    bindPhoto("senderPhoto", "senderSlot");
+
+    // 3D Tilt Interaction
+    const card = $("card3d");
+    card.addEventListener("mousemove", e => {
+      const rect = card.getBoundingClientRect();
+      const x = (e.clientX - rect.left) / rect.width - 0.5;
+      const y = (e.clientY - rect.top) / rect.height - 0.5;
+      card.style.transform = `rotateY(${x * 20}deg) rotateX(${-y * 20}deg)`;
+    });
+    card.addEventListener("mouseleave", () => {
+      card.style.transform = "rotateY(0deg) rotateX(0deg)";
+    });
+
+    // Share & Print
+    $("shareBtn").addEventListener("click", async () => {
+      const params = new URLSearchParams({
+        o: $("occasion").value,
+        to: $("receiverInput").value.trim(),
+        from: $("senderInput").value.trim(),
+        l: currentLang
+      });
+      const url = `${location.origin}${location.pathname}?${params.toString()}`;
+      if (navigator.share) {
+        try { await navigator.share({ title: $("cardTitle").textContent, url }); return; } catch {}
+      }
+      await navigator.clipboard.writeText(url);
+      alert(i18n[currentLang].copied);
+    });
+    $("printBtn").addEventListener("click", () => window.print());
+
+    // Load URL Params if shared
+    const qp = new URLSearchParams(location.search);
+    if (qp.get("o")) $("occasion").value = qp.get("o");
+    if (qp.get("to")) $("receiverInput").value = qp.get("to");
+    if (qp.get("from")) $("senderInput").value = qp.get("from");
+    applyLangua
